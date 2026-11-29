@@ -1,4 +1,4 @@
-# Taux de change de l'euro : récupération et analyse des taux de référence de la BCE
+# Euro FX Rates Analysis — ECB reference rates (EUR/USD, EUR/GBP)
 
 Un outil en Python qui interroge l'API publique [Frankfurter](https://frankfurter.dev) (taux de référence publiés chaque jour ouvré par la Banque centrale européenne), stocke les données, puis analyse l'évolution de l'euro face au dollar (EUR/USD) et à la livre sterling (EUR/GBP) : statistiques, indicateurs de risque et graphiques.
 
@@ -32,8 +32,8 @@ Ce qu'on en retient :
 ## Installation et utilisation
 
 ```bash
-git clone https://github.com/<votre-compte>/taux-de-change-bce.git
-cd taux-de-change-bce
+git clone https://github.com/anatoile/euro-fx-rates-analysis.git
+cd euro-fx-rates-analysis
 pip install -r requirements.txt
 
 python main.py tout          # récupère les données, affiche l'analyse et génère les graphiques
