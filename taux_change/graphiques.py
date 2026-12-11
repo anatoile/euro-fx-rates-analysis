@@ -30,12 +30,12 @@ plt.rcParams.update({
 })
 
 
-MOIS = ["janv.", "févr.", "mars", "avr.", "mai", "juin",
-        "juil.", "août", "sept.", "oct.", "nov.", "déc."]
+MOIS = ["Jan", "Feb", "Mar", "Apr", "May", "Jun",
+        "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"]
 
 
 def _format_dates(ax):
-    """Un repère par mois, avec les noms de mois en français."""
+    """Un repère par mois (noms de mois en anglais, comme le README)."""
     ax.xaxis.set_major_locator(mdates.MonthLocator())
     ax.xaxis.set_major_formatter(plt.FuncFormatter(lambda x, _: MOIS[mdates.num2date(x).month - 1]))
 
@@ -53,14 +53,14 @@ def evolution_avec_moyenne_mobile(series, fenetre=7):
     fig, axes = plt.subplots(1, len(series), figsize=(12, 4.2), sharex=True)
     for ax, serie, couleur in zip(axes, series, COULEURS):
         taux = serie.taux
-        ax.plot(taux.index, taux, color=couleur, linewidth=1, alpha=0.35, label="Taux quotidien")
+        ax.plot(taux.index, taux, color=couleur, linewidth=1, alpha=0.35, label="Daily rate")
         ax.plot(taux.index, taux.rolling(fenetre).mean(), color=couleur, linewidth=2,
-                label=f"Moyenne mobile {fenetre} jours")
+                label=f"{fenetre}-day moving average")
         ax.set_title(serie.paire)
-        ax.set_ylabel(f"{serie.devise} pour 1 {serie.base}", color=GRIS_TEXTE)
+        ax.set_ylabel(f"{serie.devise} per 1 {serie.base}", color=GRIS_TEXTE)
         _format_dates(ax)
         ax.legend(frameon=False, loc="upper right", fontsize=9)
-    fig.suptitle("Taux de référence BCE, 2026", x=0.01, ha="left", fontsize=12, fontweight="bold")
+    fig.suptitle("ECB reference rates, 2026", x=0.01, ha="left", fontsize=12, fontweight="bold")
     fig.tight_layout()
     return _enregistrer(fig, "evolution.png")
 
@@ -75,8 +75,8 @@ def comparaison_base_100(series):
         ax.annotate(f"{serie.paire}  {indice.iloc[-1]:.1f}", xy=(indice.index[-1], indice.iloc[-1]),
                     xytext=(6, 0), textcoords="offset points", va="center", fontsize=9, color="#222222")
     ax.axhline(100, color="#999999", linewidth=1, linestyle="--")
-    ax.set_title("Évolution comparée de l'euro (base 100 au 31/12/2025)")
-    ax.set_ylabel("Indice (base 100)", color=GRIS_TEXTE)
+    ax.set_title("The euro against USD and GBP (rebased to 100 on 31 Dec 2025)")
+    ax.set_ylabel("Index (base 100)", color=GRIS_TEXTE)
     _format_dates(ax)
     ax.legend(frameon=False, loc="upper left")
     ax.margins(x=0.08)
@@ -94,10 +94,10 @@ def histogramme_rendements(series):
         rendements = serie.rendements()
         ax.hist(rendements, bins=bins, color=couleur, edgecolor="white", linewidth=1)
         ax.axvline(0, color="#999999", linewidth=1)
-        ax.set_title(f"{serie.paire} : variations quotidiennes")
-        ax.set_xlabel("Variation sur un jour (%)", color=GRIS_TEXTE)
-        ax.text(0.98, 0.95, f"Volatilité annualisée : {serie.volatilite_annualisee():.1f} %",
+        ax.set_title(f"{serie.paire}: daily changes")
+        ax.set_xlabel("One-day change (%)", color=GRIS_TEXTE)
+        ax.text(0.98, 0.95, f"Annualised volatility: {serie.volatilite_annualisee():.1f}%",
                 transform=ax.transAxes, ha="right", va="top", fontsize=9, color="#222222")
-    axes[0].set_ylabel("Nombre de jours", color=GRIS_TEXTE)
+    axes[0].set_ylabel("Number of days", color=GRIS_TEXTE)
     fig.tight_layout()
     return _enregistrer(fig, "rendements.png")
